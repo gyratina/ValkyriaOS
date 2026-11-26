@@ -143,7 +143,7 @@ systemctl enable libvirtd.service
 systemctl enable default-flatpaks.service
 systemctl enable nordvpn-setup.service
 systemctl enable nordvpnd.service
-chmod +x /usr/libexec/chezmoi-sync.sh /usr/libexec/valkyria-nordvpn-setup.sh /usr/libexec/valkyria-switch-layout.sh
+chmod +x /usr/libexec/chezmoi-sync.sh /usr/libexec/valkyria-nordvpn-setup.sh
 systemctl --global enable chezmoi-sync.service
 
 # 6. Default User Skeleton / Dotfiles Configuration

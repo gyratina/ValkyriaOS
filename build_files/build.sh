@@ -14,9 +14,10 @@ dnf5 -y install \
   https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
   https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
 
-# Terra Repository (per Zed Editor e Ghostty)
+# Terra Repository (per Zed Editor e Ghostty) - disabilitato di default per evitare conflitti multilib con Steam/Mesa
 curl -fsSL https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo -o /etc/yum.repos.d/terra.repo
 dnf5 -y install terra-release
+sed -i 's/enabled=1/enabled=0/g' /etc/yum.repos.d/terra*.repo
 
 # COPR Dank Material Shell (DMS + Quickshell)
 curl --output-dir "/etc/yum.repos.d/" \
@@ -55,8 +56,8 @@ dnf5 -y upgrade "qt6-*" --allowerasing
 # Test di integrità: verifica che Quickshell si colleghi correttamente alle librerie Qt6
 qs --version
 
-# Terminale ed Editor
-dnf5 -y install \
+# Terminale ed Editor (abilita Terra solo per questo step)
+dnf5 -y --enable-repo=terra install \
   ghostty \
   zed
 
@@ -96,14 +97,29 @@ Inherits=McMojave-cursors
 EOF
 rm -rf /tmp/mcmojave
 
-# Multimedia, Codec, Gaming & OBS Studio (con accelerazione hardware VA-API per AMD)
+# Multimedia, Codec, Gaming (Steam nativo + MangoHud 64/32-bit) & OBS Studio (con accelerazione hardware VA-API per AMD)
+# Allinea le librerie di sistema critiche per evitare conflitti multilib (x86_64 vs i686) con Steam
+dnf5 -y upgrade \
+  "glibc*" \
+  "mesa*" \
+  "vulkan*" \
+  "libdrm*" \
+  "llvm-libs*" \
+  "libva*" \
+  "pipewire*" \
+  "alsa-lib*" \
+  --allowerasing
+
 dnf5 -y install \
   ffmpeg \
   x264-libs \
   obs-studio \
   obs-studio-plugin-x264 \
   libva-utils \
+  steam \
+  steam-devices \
   mangohud \
+  mangohud.i686 \
   --allowerasing
 
 # 5. Installazione Software Aggiuntivo

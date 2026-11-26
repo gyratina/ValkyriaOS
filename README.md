@@ -41,8 +41,9 @@ ValkyriaOS is a custom bootc image Linux Distro based on [Bluefin Linux](https:/
 ### Gaming and Flatpaks
 - **Codecs**: RPM Fusion Free/Nonfree (full FFmpeg, x264, OBS plugins).
 - **Debloat**: Removed stock Firefox, Thunderbird and Alacritty from Niri installation.
-- **MangoHUD**.
-- **58 Flatpaks**: Declaratively installed on first boot:
+- **Steam**: Native RPM installation with `steam-devices` controller udev rules.
+- **MangoHUD**: Both native (64-bit & 32-bit) and Flatpak Vulkan layer.
+- **57 Flatpaks**: Declaratively installed on first boot:
   - `app.zen_browser.zen`
   - `be.alexandervanhee.gradia`
   - `com.discordapp.Discord`
@@ -52,7 +53,6 @@ ValkyriaOS is a custom bootc image Linux Distro based on [Bluefin Linux](https:/
   - `com.mattjakeman.ExtensionManager`
   - `com.modrinth.ModrinthApp`
   - `com.ranfdev.DistroShelf`
-  - `com.valvesoftware.Steam`
   - `de.leopoldluley.Clapgrep`
   - `info.febvre.Komikku`
   - `io.github.Querz.mcaselector`

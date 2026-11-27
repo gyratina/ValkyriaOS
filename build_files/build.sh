@@ -166,6 +166,11 @@ systemctl --global enable chezmoi-sync.service
 if [ -d "/ctx/dot_config" ]; then
   mkdir -p /etc/skel/.config
   cp -rf /ctx/dot_config/* /etc/skel/.config/
+  # Fallback di sistema per Niri (utile per chi migra da Bluefin con bootc switch senza ricreare l'utente)
+  if [ -d "/ctx/dot_config/niri" ]; then
+    mkdir -p /etc/niri
+    cp -rf /ctx/dot_config/niri/* /etc/niri/
+  fi
 fi
 # Disabilita il banner Bluefin/Universal-Blue MOTD all'apertura del terminale
 mkdir -p /etc/skel/.config

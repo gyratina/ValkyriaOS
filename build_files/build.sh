@@ -15,16 +15,16 @@ dnf5 -y install \
   https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
 
 # Terra Repository (per Zed Editor e Ghostty) - disabilitato di default per evitare conflitti multilib con Steam/Mesa
-curl -fsSL https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo -o /etc/yum.repos.d/terra.repo
+curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo -o /etc/yum.repos.d/terra.repo
 dnf5 -y install terra-release
 sed -i 's/enabled=1/enabled=0/g' /etc/yum.repos.d/terra*.repo
 
 # COPR Dank Material Shell (DMS + Quickshell)
-curl --output-dir "/etc/yum.repos.d/" \
+curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 --output-dir "/etc/yum.repos.d/" \
   --remote-name "https://copr.fedorainfracloud.org/coprs/avengemedia/dms/repo/fedora-$(rpm -E %fedora)/avengemedia-dms-fedora-$(rpm -E %fedora).repo"
 
 # COPR mise (Polyglot dev tool & runtime manager)
-curl --output-dir "/etc/yum.repos.d/" \
+curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 --output-dir "/etc/yum.repos.d/" \
   --remote-name "https://copr.fedorainfracloud.org/coprs/jdxcode/mise/repo/fedora-$(rpm -E %fedora)/jdxcode-mise-fedora-$(rpm -E %fedora).repo"
 
 # COPR Bibata Cursors (Cursore moderno per Niri) valida alternativa molto bella
@@ -126,15 +126,15 @@ dnf5 -y install \
 
 # 5. Installazione Software Aggiuntivo
 # NordVPN (CLI + GUI)
-curl -fsSL https://downloads.nordcdn.com/apps/linux/install.sh | sh -s -- -n -p nordvpn-gui
+curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 https://downloads.nordcdn.com/apps/linux/install.sh | sh -s -- -n -p nordvpn-gui
 
 # Spotatui (Spotify TUI)
-curl -fsSL https://github.com/LargeModGames/spotatui/releases/latest/download/spotatui-linux-x86_64.tar.gz -o /tmp/spotatui.tar.gz
+curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 https://github.com/LargeModGames/spotatui/releases/latest/download/spotatui-linux-x86_64.tar.gz -o /tmp/spotatui.tar.gz
 tar -xzf /tmp/spotatui.tar.gz -C /usr/bin/
 rm -f /tmp/spotatui.tar.gz
 
 # Antigravity CLI (agy)
-HOME=/tmp bash -c 'curl -fsSL https://antigravity.google/cli/install.sh | bash -s -- --dir /usr/bin'
+HOME=/tmp bash -c 'curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 https://antigravity.google/cli/install.sh | bash -s -- --dir /usr/bin'
 
 # Collegamento per avviare Zed Editor con il comando 'zed'
 if [ -f /usr/bin/zeditor ]; then

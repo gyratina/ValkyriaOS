@@ -1,0 +1,3 @@
+[org.gnome.shell.extensions.logo-menu]
+use-custom-icon=true
+custom-icon-path='/usr/share/icons/hicolor/scalable/apps/valkyriaos-icon.svg'

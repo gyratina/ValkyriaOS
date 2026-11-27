@@ -172,12 +172,16 @@ mkdir -p /etc/skel/.config
 touch /etc/skel/.config/no-show-user-motd
 rm -f /etc/profile.d/user-motd.sh /etc/profile.d/ublue-os-just.sh /etc/profile.d/ublue-motd.sh /etc/profile.d/ublue-user-motd.sh 2>/dev/null || true
 
-# 7. GLib Schemas, DConf & Font Cache compilation
+# 7. GLib Schemas, DConf, Icon Cache & Font Cache compilation
 glib-compile-schemas /usr/share/glib-2.0/schemas/
+if [ -d /usr/share/gnome-shell/extensions/logomenu@aryan_k/schemas ]; then
+  glib-compile-schemas /usr/share/gnome-shell/extensions/logomenu@aryan_k/schemas/
+fi
 dconf update 2>/dev/null || true
+gtk-update-icon-cache -f /usr/share/icons/hicolor 2>/dev/null || true
 fc-cache -f /usr/share/fonts
 
-# 8. Branding Ufficiale ValkyriaOS (Identità per fastfetch, GNOME Settings e os-release)
+# 8. Branding Ufficiale ValkyriaOS (Identità per fastfetch, GNOME Settings, GDM, Plymouth e os-release)
 echo "Valkyria" > /etc/hostname
 sed -i 's|^NAME=.*|NAME="ValkyriaOS"|' /usr/lib/os-release
 sed -i 's|^PRETTY_NAME=.*|PRETTY_NAME="ValkyriaOS"|' /usr/lib/os-release
@@ -185,6 +189,7 @@ sed -i 's|^ID=.*|ID=fedora|' /usr/lib/os-release
 sed -i 's|^ID_LIKE=.*|ID_LIKE="bluefin fedora"|' /usr/lib/os-release
 sed -i 's|^VARIANT=.*|VARIANT="ValkyriaOS"|' /usr/lib/os-release
 sed -i 's|^VARIANT_ID=.*|VARIANT_ID=valkyriaos|' /usr/lib/os-release
+sed -i 's|^LOGO=.*|LOGO=valkyriaos-logo|' /usr/lib/os-release
 sed -i 's|^HOME_URL=.*|HOME_URL="https://github.com/gyratina/ValkyriaOS"|' /usr/lib/os-release
 sed -i 's|^DOCUMENTATION_URL=.*|DOCUMENTATION_URL="https://github.com/gyratina/ValkyriaOS"|' /usr/lib/os-release
 sed -i 's|^SUPPORT_URL=.*|SUPPORT_URL="https://github.com/gyratina/ValkyriaOS/issues"|' /usr/lib/os-release
@@ -195,6 +200,13 @@ fi
 if [ -f /usr/share/ublue-os/image-info.json ]; then
   sed -i 's/"image-name": .*/"image-name": "valkyriaos",/' /usr/share/ublue-os/image-info.json
   sed -i 's/"image-vendor": .*/"image-vendor": "gyratina",/' /usr/share/ublue-os/image-info.json
+fi
+
+# Aggiorna initramfs affinché Plymouth mostri il watermark ValkyriaOS fin dall'avvio
+KERNEL_VERSION="$(basename "$(ls -d /usr/lib/modules/* | head -n 1)")"
+if [ -n "$KERNEL_VERSION" ] && [ -f "/usr/lib/modules/${KERNEL_VERSION}/initramfs.img" ]; then
+  dracut --no-hostonly --kver "$KERNEL_VERSION" --reproducible --zstd -v --add ostree -f "/usr/lib/modules/${KERNEL_VERSION}/initramfs.img"
+  chmod 0600 "/usr/lib/modules/${KERNEL_VERSION}/initramfs.img"
 fi
 
 # 8. Rimozione pacchetti non voluti

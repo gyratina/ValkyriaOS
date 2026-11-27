@@ -108,6 +108,8 @@ dnf5 -y upgrade \
   "libva*" \
   "pipewire*" \
   "alsa-lib*" \
+  "zstd*" \
+  "libzstd*" \
   --allowerasing
 
 dnf5 -y install \

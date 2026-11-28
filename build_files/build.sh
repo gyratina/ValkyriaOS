@@ -163,6 +163,7 @@ systemctl enable nordvpn-setup.service
 systemctl enable nordvpnd.service
 chmod +x /usr/libexec/chezmoi-sync.sh /usr/libexec/valkyria-nordvpn-setup.sh
 systemctl --global enable chezmoi-sync.service
+systemctl --global enable oo7-daemon.service 2>/dev/null || true
 
 # 6. Default User Skeleton / Dotfiles Configuration
 if [ -d "/ctx/dot_config" ]; then

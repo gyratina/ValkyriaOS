@@ -84,6 +84,7 @@ dnf5 -y install \
   seahorse \
   android-tools \
   iperf3 \
+  minisign \
   glibc-langpack-it \
   langpacks-it
 
@@ -136,6 +137,20 @@ rm -f /tmp/spotatui.tar.gz
 # Antigravity CLI (agy)
 HOME=/tmp bash -c 'curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 https://antigravity.google/cli/install.sh | bash -s -- --dir /usr/bin'
 
+# OpenLogi (RPM ufficiale con verifica firma minisign + SHA256SUMS)
+OPENLOGI_MINISIGN_PUBKEY="RWRRkFtw+rqkvTlCTGKUszSE5dX9CK1teaQD45jO4P9rYlWLO4/nHVUF"
+OPENLOGI_LATEST_URL="$(curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 -o /dev/null -w '%{url_effective}' https://github.com/AprilNEA/OpenLogi/releases/latest)"
+OPENLOGI_TAG="${OPENLOGI_LATEST_URL##*/}"
+OPENLOGI_RPM="openlogi-${OPENLOGI_TAG}-linux-amd64.rpm"
+mkdir -p /tmp/openlogi
+curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 "https://github.com/AprilNEA/OpenLogi/releases/download/${OPENLOGI_TAG}/${OPENLOGI_RPM}" -o "/tmp/openlogi/${OPENLOGI_RPM}"
+curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 "https://github.com/AprilNEA/OpenLogi/releases/download/${OPENLOGI_TAG}/${OPENLOGI_RPM}.minisig" -o "/tmp/openlogi/${OPENLOGI_RPM}.minisig"
+curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 "https://github.com/AprilNEA/OpenLogi/releases/download/${OPENLOGI_TAG}/SHA256SUMS" -o "/tmp/openlogi/SHA256SUMS"
+minisign -V -P "$OPENLOGI_MINISIGN_PUBKEY" -m "/tmp/openlogi/${OPENLOGI_RPM}" -x "/tmp/openlogi/${OPENLOGI_RPM}.minisig"
+(cd /tmp/openlogi && grep " ${OPENLOGI_RPM}$" SHA256SUMS | sha256sum -c -)
+dnf5 -y install "/tmp/openlogi/${OPENLOGI_RPM}"
+rm -rf /tmp/openlogi
+
 # Collegamento per avviare Zed Editor con il comando 'zed'
 if [ -f /usr/bin/zeditor ]; then
   ln -sf /usr/bin/zeditor /usr/local/bin/zed || true
@@ -164,6 +179,7 @@ systemctl enable nordvpnd.service
 chmod +x /usr/libexec/chezmoi-sync.sh /usr/libexec/valkyria-nordvpn-setup.sh
 systemctl --global enable chezmoi-sync.service
 systemctl --global enable oo7-daemon.service 2>/dev/null || true
+systemctl --global enable openlogi-agent.service 2>/dev/null || true
 
 # 6. Default User Skeleton / Dotfiles Configuration
 if [ -d "/ctx/dot_config" ]; then

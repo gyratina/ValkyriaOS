@@ -25,6 +25,7 @@ ValkyriaOS is a custom bootc image Linux Distro based on [Bluefin Linux](https:/
 - **NordVPN**: CLI + GUI with daemon and user permissions.
 - [**Spotatui**](https://github.com/LargeModGames/spotatui).
 - **Antigravity CLI (`agy`)**.
+- **[OpenLogi](https://github.com/AprilNEA/OpenLogi)**: Native RPM with `openlogi-agent` user service enabled.
 
 ### Terminal Shell
 - **Zsh**: Default user shell.

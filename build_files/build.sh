@@ -148,7 +148,9 @@ curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 "https://github.com/Apri
 curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 "https://github.com/AprilNEA/OpenLogi/releases/download/${OPENLOGI_TAG}/SHA256SUMS" -o "/tmp/openlogi/SHA256SUMS"
 minisign -V -P "$OPENLOGI_MINISIGN_PUBKEY" -m "/tmp/openlogi/${OPENLOGI_RPM}" -x "/tmp/openlogi/${OPENLOGI_RPM}.minisig"
 (cd /tmp/openlogi && grep " ${OPENLOGI_RPM}$" SHA256SUMS | sha256sum -c -)
-dnf5 -y install "/tmp/openlogi/${OPENLOGI_RPM}"
+# Salta il %post dell'RPM perché invoca udevadm (non attivo nei build container)
+dnf5 -y --setopt=tsflags=noscripts install "/tmp/openlogi/${OPENLOGI_RPM}"
+update-desktop-database -q /usr/share/applications 2>/dev/null || true
 rm -rf /tmp/openlogi
 
 # Collegamento per avviare Zed Editor con il comando 'zed'

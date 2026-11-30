@@ -12,7 +12,13 @@ ExecStart=/usr/bin/bash -c '\
   flatpak uninstall -y --system --noninteractive org.mozilla.firefox org.mozilla.Thunderbird moe.launcher.an-anime-game-launcher || true; \
   if [ -f /etc/default-flatpaks.list ]; then \
     while read -r app; do \
-      [ -n "$app" ] && [[ ! "$app" =~ ^# ]] && flatpak install -y --system --noninteractive flathub "$app" || true; \
+      if [ -n "$app" ] && [[ ! "$app" =~ ^# ]]; then \
+        if [[ "$app" == http* ]] || [[ "$app" == *.flatpakref ]]; then \
+          flatpak install -y --system --noninteractive --from "$app" || true; \
+        else \
+          flatpak install -y --system --noninteractive flathub "$app" || true; \
+        fi; \
+      fi; \
     done < /etc/default-flatpaks.list; \
   fi; \
   touch /var/lib/valkyriaos-flatpaks-installed'

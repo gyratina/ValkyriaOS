@@ -26,6 +26,7 @@ ValkyriaOS is a custom bootc image Linux Distro based on [Bluefin Linux](https:/
 - [**Spotatui**](https://github.com/LargeModGames/spotatui).
 - **Antigravity CLI (`agy`)**.
 - **[OpenLogi](https://github.com/AprilNEA/OpenLogi)**: Native RPM with `openlogi-agent` user service enabled.
+- **[ytm-rs](https://github.com/grapedjuice/ytm-rs)**: Native YouTube Music desktop client (RPM).
 
 ### Terminal Shell
 - **Zsh**: Default user shell.

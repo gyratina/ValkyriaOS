@@ -153,6 +153,21 @@ dnf5 -y --setopt=tsflags=noscripts install "/tmp/openlogi/${OPENLOGI_RPM}"
 update-desktop-database -q /usr/share/applications 2>/dev/null || true
 rm -rf /tmp/openlogi
 
+# ytm-rs (YouTube Music client - RPM ufficiale da GitHub Releases + dipendenze runtime WebKitGTK/Tray)
+YTMRS_LATEST_URL="$(curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 -o /dev/null -w '%{url_effective}' https://github.com/grapedjuice/ytm-rs/releases/latest)"
+YTMRS_TAG="${YTMRS_LATEST_URL##*/}"
+YTMRS_VER="${YTMRS_TAG#v}"
+curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 \
+  "https://github.com/grapedjuice/ytm-rs/releases/download/${YTMRS_TAG}/ytm-rs-${YTMRS_VER}-1.x86_64.rpm" \
+  -o /tmp/ytm-rs.rpm
+dnf5 -y install /tmp/ytm-rs.rpm \
+  webkit2gtk4.1 \
+  libayatana-appindicator-gtk3 \
+  libxkbcommon-x11 \
+  gstreamer1-plugins-good.x86_64 \
+  desktop-file-utils
+rm -f /tmp/ytm-rs.rpm
+
 # Collegamento per avviare Zed Editor con il comando 'zed'
 if [ -f /usr/bin/zeditor ]; then
   ln -sf /usr/bin/zeditor /usr/local/bin/zed || true

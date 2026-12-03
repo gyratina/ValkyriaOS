@@ -1,0 +1,71 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// 90 — Your personal overrides
+// ─────────────────────────────────────────────────────────────────────────────
+//
+// This file is YOURS. iNiR updates will never overwrite it.
+// Put any custom configuration here: extra binds, per-app window rules,
+// output configuration, named workspaces, etc.
+//
+// Since Niri evaluates config top-to-bottom, settings here take effect
+// after all other config.d files. For window-rule properties, all matching
+// rules accumulate. For scalar values (like gaps), the last one wins.
+//
+// Examples:
+//
+//   // Named workspaces (sticky, always present)
+//   workspace "browser"
+//   workspace "code"
+//   workspace "music"
+//
+//   // Per-app workspace assignment
+//   window-rule {
+//       match app-id="firefox"
+//       open-on-workspace "browser"
+//   }
+//
+//   // Extra keybind
+//   binds {
+//       Mod+P { spawn "rofi" "-show" "drun"; }
+//   }
+//
+//   // Output config for your specific monitor
+//   output "DP-1" {
+//       mode "3440x1440@100.000"
+//       scale 1
+//       position x=0 y=0
+//   }
+// ─────────────────────────────────────────────────────────────────────────────
+
+cursor {
+    xcursor-theme "McMojave-cursors"
+    xcursor-size 24
+}
+
+window-rule {
+    geometry-corner-radius 16
+    clip-to-geometry true
+
+	opacity 0.9
+	draw-border-with-background false
+}
+
+window-rule {
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+layer-rule {
+    match namespace="^dms:"
+    background-effect {
+        xray false
+    }
+}
+
+blur {
+   passes 3        // more passes = stronger blur (default: 3)
+   offset 4.0      // sample distance per pass (default: 3.0)
+   noise 0.10      // grain overlay (default: 0.02)
+   saturation 2.50 // color saturation boost (default: 1.5)
+}

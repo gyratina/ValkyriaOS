@@ -13,6 +13,9 @@ environment {
     // Tell apps which compositor is running (used by xdg-desktop-portal, etc.).
     XDG_CURRENT_DESKTOP "niri"
 
+    // Fix dead keys & compose sequences in GTK4 apps (e.g. Ghostty) on Niri without IBus/Fcitx5.
+    GTK_IM_MODULE "simple"
+
     // Use Plasma's app-menu prefix so kbuildsycoca6 indexes .desktop files
     // and Dolphin/Nautilus "Open With" menus work correctly.
     XDG_MENU_PREFIX "plasma-"
